@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>نموذج تسجيل</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --accent: #2563eb;
+      --muted: #6b7280;
+      --radius: 12px;
+      font-family: "Tajawal", system-ui, "Segoe UI", Arial;
+    }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, var(--bg), #eef2ff);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 40px 20px;
+      color: #111827;
+      direction: rtl;
+    }
+    .logo-container {
+      text-align: center;
+      margin-bottom: 75px;
+    }
+    .logo-container img {
+      width: 600px;
+      height: auto;
+    }
+    .buttons-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+      max-width: 380px;
+    }
+    button {
+      background-color: var(--accent);
+      color: white;
+      border: none;
+      border-radius: var(--radius);
+      padding: 14px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.2s;
+      font-weight: 600;
+    }
+    button:hover {
+      background-color: #1d4ed8;
+      transform: translateY(-2px);
+    }
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+	.download-btn {
+  font-size: 13px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  color: white;
+  background-color: #10b981; /* أخضر ناعم */
+  transition: background-color 0.2s, transform 0.2s;
+}
+}
+        .contact-form button, .summary-btn, .copy-btn, .csv-btn { 
+            padding: 12px 20px; 
+            background: #333; 
+            color: white; 
+            border: none; 
+            cursor: pointer; 
+            font-size: 16px; 
+            border-radius: 5px;
+        }
+
+.download-btn:hover {
+  background-color: #059669; /* أغمق شوي لما تمرري الماوس */
+  transform: translateY(-2px);
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="logo-container">
+    <img src="logoen.jpeg" alt="Logo">
+  </div>
+
+  <div class="buttons-container">
+    <button onclick="openForm('student-form')">تسجيل طلاب جدد</button>
+    <button onclick="openForm('student-list')">الإطلاع على لائحة الطلاب</button>
+    <button onclick="openForm('professor-form')">تسجيل أساتذة جدد</button>
+    <button onclick="openForm('professor-list')">الإطلاع على لائحة الأساتذة</button>
+
+    <hr style="margin:20px 0; border:none; border-top:2px solid #d1d5db;">
+
+    <button onclick="openDoc(1)">تعميم رقم  ٢٩/٢٠٢٥ تنظيم ملفات الدورات التدريبية</button>
+	
+    <button onclick="openDoc(2)">  (نموذج ١) طلب تعيين مدربين </button>
+    <button onclick="openDoc(3)">(نموذج ٢) سجل اللجنة المساعدة    </button>
+    <button onclick="openDoc(4)"> (نموذج ٣) سجل المدرّب العام  </button>
+    <button onclick="openDoc(5)">(نموذج ٤) سجل المتدرّب</button>
+    <button onclick="openDoc(6)">(نموذج ٥) محضر اجتماع للّجنة المساعدة للتدريب المهني</button>
+    <button onclick="openDoc(7)">(نموذج ٦) سجل حضور المدرّبين</button>
+    <button onclick="openDoc(8)">(نموذج ٧) جدول حضور المتدربين</button>
+    <button onclick="openDoc(9)">(نموذج ٨) بيان بعدد جلسات اللجنة المساعدة</button>
+    <button onclick="openDoc(10)">(نموذج ٩) تقرير مفصل بعدد الجلسات المنفذة لأعضاء اللجنة المساعدة</button>
+    <button onclick="openDoc(11)">(نموذج ١٠) تقرير مفصل بعدد الجلسات المنفذة للمدرب</button>
+  </div>
+
+  <footer>
+    After reviewing the DATABASE, you can download it as Excel Sheet or Word Doc or PDF file<br>
+    © جميع الحقوق محفوظة
+  </footer>
+
+  <script>
+    // روابط النماذج الموجودة مسبقًا
+    const STUDENTS_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfV-UJVGtPOojunz5L0TmHnUIcRh6L-w4rP__DXz6N9N_8VPw/viewform";
+    const PROFESSORS_FORM_URL = "https://docs.google.com/forms/d/18zjxPO0aBXTl37sYh3gYmyTtFeZ-KHv9aZ_t8vKARZs/edit";
+    const STUDENTS_LIST_URL = "https://docs.google.com/spreadsheets/d/1frKghyr209HP7QeJ_6MqPIjUBVvpyr_0Kf5lR3vaaFo/edit?gid=374938241";
+    const PROFESSORS_LIST_URL = "https://docs.google.com/spreadsheets/d/1Sai2sVSA83hjyXKOsGLouIwA1zwc0wkkwTON9pSIwiE/edit?usp=sharing";
+
+    // روابط النماذج الجديدة (غيّريها بالروابط الفعلية)
+    const DOC_URLS = {
+      1: "https://docs.google.com/document/d/1Jv8DW02GTFCi2H5E5kTOg2K6I8kxZ1XDfJndeYbCCoI/edit?usp=sharing",
+      2: "https://docs.google.com/document/d/1uUeFe3Yywfho4IkRqbTud4PE2bTc0EiTwJWpX7D0tB8/edit?usp=sharing",
+      3: "https://docs.google.com/document/d/161Ht3IQcCTSJ_qhVSymHCWm1o6yAjnuAVdmk35k3608/edit?usp=sharing",
+      4: "https://docs.google.com/document/d/127KZAf9KMHHEGGAlJn4oq8dVThp56PnprP1ZVXxUUMs/edit?usp=sharing",
+      5: "https://docs.google.com/document/d/1c2MFuzEkn3jqp0k9_uHYkSdExZjaj4akjrIW1vNgdlM/edit?usp=sharing",
+      6: "https://docs.google.com/document/d/1U8SosqAjGyQlsOg9GGpqfo8uJzXJ3vSmGRnyep-yV_E/edit?usp=sharing",
+      7: "https://docs.google.com/document/d/1AS7r2VOyQnvDlRYovR1nPlCJGLXDVNk7Wo0wLe6zEKg/edit?usp=sharing",
+      8: "https://docs.google.com/document/d/1rg00tSMs2MKyef2aBrVWiBB6NAtoDp5xoWS6iZ2As0k/edit?usp=sharing",
+      9: "https://docs.google.com/document/d/12fnZuFI_di3bnE1gpqdHcJiW-FtLsxqJSiKR1iX1mhc/edit?usp=sharing",
+      10: "https://docs.google.com/document/d/1riYDHpwBzeCBZw5C0sT1bs27BUPnzf78BpeW7Sugg2U/edit?usp=sharing",
+      11: "https://docs.google.com/document/d/1G2sCDjJr0zo4RNrnL-OXAlxezjol4Ynk0SWkDHA3K8o/edit?usp=sharing"
+    };
+
+    function openForm(type) {
+      if (type === 'student-form') {
+        window.open(STUDENTS_FORM_URL, "_blank");
+      } else if (type === 'professor-form') {
+        window.open(PROFESSORS_FORM_URL, "_blank");
+      } else if (type === 'student-list') {
+        window.open(STUDENTS_LIST_URL, "_blank");
+      } else if (type === 'professor-list') {
+        window.open(PROFESSORS_LIST_URL, "_blank");
+      }
+    }
+	 
+
+    function openDoc(num) {
+      const url = DOC_URLS[num];
+      if (url) window.open(url, "_blank");
+      else alert("رابط هذا النموذج غير مضاف بعد ⚠️");
+    }
+  </script>
+
+</body>
+</html>
